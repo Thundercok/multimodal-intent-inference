@@ -57,7 +57,7 @@ Input vectors are computed identically in Python (`tools/export_features.py`) an
 - **No-Op Fallback**: When `PostureClassifier.mlmodel` is absent from bundle resources, `PostureClassifier.shared.isAvailable` is `false` and `evaluateShadow` acts as a zero-overhead pass-through.
 - **Temporal Filter**:
   - 5-frame rolling majority vote over raw model predictions.
-  - 3-frame hysteresis gate requiring class probability $\ge 0.70$ before transitioning state.
+  - 3-frame hysteresis gate requiring class probability $\ge 0.35$ before transitioning state.
 - **Shadow Logging**: Every frame in `DatasetRecorder` and `IncidentRecorder` logs `shadowPosture` and `shadowAgrees` without altering live actuation.
 - **Feature Flag**: `GestureTuning.current.useLearnedPosture` defaults to `false`.
 
@@ -74,15 +74,15 @@ The learned posture classifier may drive live gesture gating (`useLearnedPosture
 
 ### Held-Out Real-Data Comparison Table
 
-> **Status**: `BLOCKED (NEEDS-USER)` — Waiting for $\ge 3$ real guided recording sessions (`GestureFlow --guided`) and passive incident logs. Per Rule R3, no synthetic numbers are reported here.
+> **Final status (2026-12-02)**: `NOT PROMOTED`. The $\ge 3$ real guided sessions (`GestureFlow --guided`) were never recorded, so this gate was never evaluated and `useLearnedPosture` stays `false`. The bundled `PostureClassifier.mlmodel` was trained on synthetic sessions only. Per Rule R3, no synthetic numbers are reported here.
 
 | Metric | Heuristic Baseline (`useLearnedPosture=false`) | Learned Posture (`useLearnedPosture=true`) | Gate Requirement | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| Held-out Sessions ($n$) | not measured | not measured | $\ge 3$ sessions | `NEEDS-USER` |
-| Swipe Left/Right Recall | not measured | not measured | $\ge \text{Baseline} - 2\%$ | `NEEDS-USER` |
-| Swipe Up/Down Recall | not measured | not measured | $\ge \text{Baseline} - 2\%$ | `NEEDS-USER` |
-| Pinch Dock Recall | not measured | not measured | $\ge \text{Baseline} - 2\%$ | `NEEDS-USER` |
-| Air Scroll Recall | not measured | not measured | $\ge \text{Baseline} - 2\%$ | `NEEDS-USER` |
-| Cross-Gesture Clash Rate | not measured | not measured | $< \text{Baseline}$ | `NEEDS-USER` |
-| Idle False Triggers / min | not measured | not measured | $< \text{Baseline}$ | `NEEDS-USER` |
-| Incident Misfire Rate | not measured | not measured | $\le \text{Baseline}$ | `NEEDS-USER` |
+| Held-out Sessions ($n$) | not measured | not measured | $\ge 3$ sessions | not evaluated |
+| Swipe Left/Right Recall | not measured | not measured | $\ge \text{Baseline} - 2\%$ | not evaluated |
+| Swipe Up/Down Recall | not measured | not measured | $\ge \text{Baseline} - 2\%$ | not evaluated |
+| Pinch Dock Recall | not measured | not measured | $\ge \text{Baseline} - 2\%$ | not evaluated |
+| Air Scroll Recall | not measured | not measured | $\ge \text{Baseline} - 2\%$ | not evaluated |
+| Cross-Gesture Clash Rate | not measured | not measured | $< \text{Baseline}$ | not evaluated |
+| Idle False Triggers / min | not measured | not measured | $< \text{Baseline}$ | not evaluated |
+| Incident Misfire Rate | not measured | not measured | $\le \text{Baseline}$ | not evaluated |

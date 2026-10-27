@@ -62,6 +62,8 @@ final class CursorEngine {
     public let snappingEngine = MagneticSnappingEngine()
     let intentClassifier = IntentClassifier.shared
     let dynamicFrictionPolicy = DynamicFrictionPolicy.shared
+    /// The intent model is trained on synthetic data only, so it must not drive live clicks by default.
+    var useLearnedPreClick: Bool = false
     var useRLFrictionPolicy: Bool = false
     var contextFusion: ContextIntentFusion = .shared
     var useContextFusion: Bool = false
@@ -253,7 +255,7 @@ final class CursorEngine {
                 // Two fingers extended -> Enter In-Cursor Scroll Wheel
                 arbiter.claim(intent: .airCursor)
                 state = .scrolling(lastScrollPos: currentScreenPos)
-            } else if (currentAperture <= preClickApertureThreshold && apertureVelocity <= preClickVelocityThreshold) || (intentPred.isPreClickAnticipated && currentAperture <= 0.60) {
+            } else if (currentAperture <= preClickApertureThreshold && apertureVelocity <= preClickVelocityThreshold) || (useLearnedPreClick && intentPred.isPreClickAnticipated && currentAperture <= 0.60) {
                 // Fingers rapidly clamping toward left pinch (kinematic or neural anticipation): freeze cursor coordinate
                 state = .preClickLocked(anchorPos: currentScreenPos, lockUntil: now + preClickLockDuration)
                 lastValidScreenPos = currentScreenPos

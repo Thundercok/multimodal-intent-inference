@@ -324,11 +324,11 @@ This is a **real measurement** that needs no hands. It covers the cost of featur
 
 ```bash
 # Build / test (BypassSandbox: true)
-cd /Users/thundercock2/Documents/Github/Project-G1/GestureFlowApp && swift build
-cd /Users/thundercock2/Documents/Github/Project-G1/GestureFlowApp && swift test        # after WP13
+cd ./GestureFlowApp && swift build
+cd ./GestureFlowApp && swift test        # after WP13
 
 # Python suite (sandbox OK)
-cd /Users/thundercock2/Documents/Github/Project-G1 && python3 -m unittest discover -s tools -p "test_*.py" -v
+cd . && python3 -m unittest discover -s tools -p "test_*.py" -v
 
 # Headless replay
 GestureFlowApp/.build/arm64-apple-macosx/debug/GestureFlow --replay tools/fixtures/synthetic_swipe_left.jsonl --tuning balanced --out /tmp/r.jsonl

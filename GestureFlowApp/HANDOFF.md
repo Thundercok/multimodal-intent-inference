@@ -1,5 +1,7 @@
 # GestureFlow — Comprehensive Project & Architecture Handoff (v2.2)
 
+> **Historical document (October 2026).** For the current state of the project read [../HANDOFF.md](../HANDOFF.md).
+
 > **Target Platform**: macOS 14.0+ (Sonoma, Sequoia)  
 > **Hardware Target**: Apple Silicon (M1/M2/M3/M4) with Apple Neural Engine (ANE)  
 > **Language & Frameworks**: Swift 5.9+, SwiftUI, Apple Vision (`Vision.framework`), AVFoundation, CoreGraphics, AppKit (`NSPanel`, `NSHostingView`), Accessibility (`AXUIElement`)  
@@ -20,7 +22,7 @@
    - Dynamic Mini Pill HUD (compact 252x40 vs expanded 380x325) with **zero rectangular ghosting, corner bleeding, or shadow clipping**.
 2. **Intentionality-First Computer Vision**:
    - Eliminates the "Midas Touch" problem where unintentional hand movements (scratching chin, resting on cheek, talking with hands) trigger system actions.
-   - 3-stage intentionality gating (Face Exclusion + Palm Orientation Hysteresis + Head-Level Depth-Band) with an automated test suite passing **40/40 tests (100%)**.
+   - 3-stage intentionality gating (Face Exclusion + Palm Orientation Hysteresis + Head-Level Depth-Band) with an automated suite of 40 simulated trials (`--test-gates`, run in CI).
 3. **Ergonomic Adaptation for Mac Laptops**:
    - Adapts to low camera angles, screen tilt ($15^\circ-25^\circ$), close typing distance ($20-35\text{cm}$), and wrists clipped by the bottom frame border over keyboards.
 4. **Adaptive Battery Throttling**:
@@ -50,7 +52,7 @@
 
 > [!WARNING]
 > **OUTDATED SECTION (Pre-WP1 Architecture)**: This diagram reflects the early single-engine pipeline prior to WP1–WP25. It lacks `ScrollEngine`, `IntentArbiter`, `ActionSink`, `DatasetRecorder`, `IncidentRecorder`, `PostureClassifier`, and `ReplayRunner`.
-> For the current production architecture and end-to-end pipeline diagram, see [docs/gesture/ARCHITECTURE.md](file:///Users/thundercock2/Documents/Github/Project-G1/docs/gesture/ARCHITECTURE.md).
+> For the current production architecture and end-to-end pipeline diagram, see [docs/gesture/ARCHITECTURE.md](../docs/gesture/ARCHITECTURE.md).
 
 ```mermaid
 flowchart TD
@@ -87,7 +89,7 @@ flowchart TD
 
 > [!WARNING]
 > **OUTDATED SECTION (Partial File List)**: The file list below covers only early v2.2 files. The complete modern codebase includes 35 Swift source files, 4 test suites, and 15 evaluation/benchmarking tools.
-> For the authoritative module list with one line per file, see [docs/gesture/ARCHITECTURE.md](file:///Users/thundercock2/Documents/Github/Project-G1/docs/gesture/ARCHITECTURE.md#3-complete-source-module-directory).
+> For the authoritative module list with one line per file, see [docs/gesture/ARCHITECTURE.md](../docs/gesture/ARCHITECTURE.md#3-complete-source-module-directory).
 
 ### 📂 `GestureFlowApp/Sources/GestureFlow/`
 
@@ -196,10 +198,10 @@ flowchart TD
 ## 6. Verification Commands & Diagnostics
 
 > [!WARNING]
-> **OUTDATED SECTION (Historical Paths & Makefile Targets)**: The paths below reference a legacy workspace directory (`focused-davinci`). Furthermore, `make install` touches system directories (`/Applications`). For current build, test, replay, and evaluation commands, refer to [GestureFlowApp/README.md](file:///Users/thundercock2/Documents/Github/Project-G1/GestureFlowApp/README.md) and [docs/gesture/EXECUTOR_PLAN_V2.md](file:///Users/thundercock2/Documents/Github/Project-G1/docs/gesture/EXECUTOR_PLAN_V2.md).
+> **OUTDATED SECTION (Historical Paths & Makefile Targets)**: The paths below reference a legacy workspace directory (`focused-davinci`). Furthermore, `make install` touches system directories (`/Applications`). For current build, test, replay, and evaluation commands, refer to [GestureFlowApp/README.md](README.md) and [docs/gesture/EXECUTOR_PLAN_V2.md](../docs/gesture/EXECUTOR_PLAN_V2.md).
 
 ```bash
-cd /Users/thundercock2/Documents/antigravity/focused-davinci/GestureFlowApp
+cd GestureFlowApp
 
 # 1. Compile Release Binary
 swift build -c release
@@ -222,7 +224,7 @@ tail -f ~/Library/Application\ Support/GestureFlow/gesture_log.jsonl
 
 ---
 
-## 7. Backlog & Immediate Next Steps for Claude
+## 7. Old Backlog (no longer planned)
 
 1. **Continuous Native Trackpad Pinch Emulation (`kCGEventMagnify`)**:
    - Currently, Desktop Zoom dispatches discrete `⌘ + +` / `⌘ + -` keystrokes.

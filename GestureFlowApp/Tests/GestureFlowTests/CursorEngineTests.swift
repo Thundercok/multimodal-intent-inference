@@ -433,3 +433,12 @@ final class CursorEngineTests: XCTestCase {
         XCTAssertEqual(arbiter.lastCommittedActionName, "cursor_scroll")
     }
 }
+
+final class CursorEngineDefaultsTests: XCTestCase {
+    func testAllLearnedModelsAreOffByDefault() {
+        let engine = CursorEngine()
+        XCTAssertFalse(engine.useLearnedPreClick)
+        XCTAssertFalse(engine.useRLFrictionPolicy)
+        XCTAssertFalse(engine.useContextFusion)
+    }
+}

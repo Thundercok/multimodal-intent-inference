@@ -8,8 +8,8 @@
 ## 1. Feature Representations & Dimensions (Discrepancy Analysis)
 
 ### A. 64D `featureTensor`
-- **Definition**: [`HandTracker.swift:34`](file:///Users/thundercock2/Documents/Github/Project-G1/GestureFlowApp/Sources/GestureFlow/Tracking/HandTracker.swift#L34) (`let featureTensor: [Float]`).
-- **Generator**: [`MonocularDepthEstimator.swift:177-205`](file:///Users/thundercock2/Documents/Github/Project-G1/GestureFlowApp/Sources/GestureFlow/Tracking/MonocularDepthEstimator.swift#L177-L205) (`generateAIFeatureVector(landmarks:depth:pinchDist:)`).
+- **Definition**: [`HandTracker.swift:34`](../../GestureFlowApp/Sources/GestureFlow/Tracking/HandTracker.swift#L34) (`let featureTensor: [Float]`).
+- **Generator**: [`MonocularDepthEstimator.swift:177-205`](../../GestureFlowApp/Sources/GestureFlow/Tracking/MonocularDepthEstimator.swift#L177-L205) (`generateAIFeatureVector(landmarks:depth:pinchDist:)`).
 - **Coordinate Space & Semantics**:
   - **3D Wrist-Relative (Unrotated)**:
     - 21 joints $\times$ 3 $(X, Y, Z)$ normalized by palm scale (`wrist` to `middleMCP` length):
@@ -19,12 +19,12 @@
     - Feature at index 63 (64th dimension): scale-invariant pinch proximity scalar $\min(1.0, \text{pinchDist} / (\text{palmScale} \times 0.6))$.
 - **Consumers**:
   - Stored inside `HandLandmarks.featureTensor`.
-  - Initialized with 64 zeros in [`GateVerification.swift:63`](file:///Users/thundercock2/Documents/Github/Project-G1/GestureFlowApp/Sources/GestureFlow/App/GateVerification.swift#L63).
+  - Initialized with 64 zeros in [`GateVerification.swift:63`](../../GestureFlowApp/Sources/GestureFlow/App/GateVerification.swift#L63).
   - **Not** written to JSONL in `DatasetRecorder` or `IncidentRecorder`.
   - **Not** consumed by `PostureClassifier` or `FeatureDumper`.
 
 ### B. 56D Vector (`PostureClassifier.extractFeatures`)
-- **Definition**: [`PostureClassifier.swift:87-169`](file:///Users/thundercock2/Documents/Github/Project-G1/GestureFlowApp/Sources/GestureFlow/Tracking/PostureClassifier.swift#L87-L169).
+- **Definition**: [`PostureClassifier.swift:87-169`](../../GestureFlowApp/Sources/GestureFlow/Tracking/PostureClassifier.swift#L87-L169).
 - **Coordinate Space & Semantics**:
   - **2D Canonicalized (Wrist-Centered, Rotated, Scale-Normalized, Mirror-Invariant)**:
     - Origin translated to wrist (`w`). Screen Y inverted to Cartesian (`w.y - y`).
@@ -37,9 +37,9 @@
     - 5 joint cosine curls: thumb (1,2,4), index (5,6,8), middle (9,10,12), ring (13,14,16), pinky (17,18,20).
     - Total: $42 + 4 + 5 + 5 = 56$ floats.
 - **Consumers**:
-  - [`PostureClassifier.shared.evaluateShadow`](file:///Users/thundercock2/Documents/Github/Project-G1/GestureFlowApp/Sources/GestureFlow/Tracking/PostureClassifier.swift#L173): CoreML inference (`PostureClassifier.mlmodel` / `palm_depth_mlp.json`).
-  - [`FeatureDumper.swift:81`](file:///Users/thundercock2/Documents/Github/Project-G1/GestureFlowApp/Sources/GestureFlow/Tracking/FeatureDumper.swift#L81): CSV export (`--dump-features`).
-  - Python training & parity pipeline [`tools/export_features.py:80`](file:///Users/thundercock2/Documents/Github/Project-G1/tools/export_features.py#L80) & [`tools/test_feature_parity.py`](file:///Users/thundercock2/Documents/Github/Project-G1/tools/test_feature_parity.py).
+  - [`PostureClassifier.shared.evaluateShadow`](../../GestureFlowApp/Sources/GestureFlow/Tracking/PostureClassifier.swift#L173): CoreML inference (`PostureClassifier.mlmodel` / `palm_depth_mlp.json`).
+  - [`FeatureDumper.swift:81`](../../GestureFlowApp/Sources/GestureFlow/Tracking/FeatureDumper.swift#L81): CSV export (`--dump-features`).
+  - Python training & parity pipeline [`tools/export_features.py:80`](../../tools/export_features.py#L80) & [`tools/test_feature_parity.py`](../../tools/test_feature_parity.py).
 
 > **Architectural Decision**: 64D is an unrotated 3D coordinate tensor for temporal intent modeling; 56D is a 2D canonicalized posture descriptor. They must remain completely distinct representations.
 
@@ -47,15 +47,15 @@
 
 ## 2. Dataset Recording & Replay Pipeline Audit
 
-- **`HandFrameRecord` Schema** ([`DatasetRecorder.swift:20-176`](file:///Users/thundercock2/Documents/Github/Project-G1/GestureFlowApp/Sources/GestureFlow/Tracking/DatasetRecorder.swift#L20-L176)):
+- **`HandFrameRecord` Schema** ([`DatasetRecorder.swift:20-176`](../../GestureFlowApp/Sources/GestureFlow/Tracking/DatasetRecorder.swift#L20-L176)):
   - Serializes `timestamp`, `frameIndex`, `groundTruth`, `predictedIntent`, `firedIntent`, `firedAction`, `handDetected`, `fingerCount`, `isPinching`, `isTwoFingers`, `isRaisedHand`, `estimatedDepth`, `facingCamera`, `primaryPoints`, `secondaryPoints`, `confidence`, `faceBBox`, `isInInteractionRange`, `handCentroid`, `tiltAngleDegrees`, `shadowPosture`, `shadowAgrees`.
 - **Runtime Call Sites of `recordFrame`**:
-  - Exactly **one** call site in the application: [`Pipeline.swift:234-242`](file:///Users/thundercock2/Documents/Github/Project-G1/GestureFlowApp/Sources/GestureFlow/App/Pipeline.swift#L234-L242), executing inside `cameraManager.onFrame` on the serial camera queue `com.gestureflow.camera`.
+  - Exactly **one** call site in the application: [`Pipeline.swift:234-242`](../../GestureFlowApp/Sources/GestureFlow/App/Pipeline.swift#L234-L242), executing inside `cameraManager.onFrame` on the serial camera queue `com.gestureflow.camera`.
 - **Ground-Truth Label Assignment**:
   - Maintained as `DatasetRecorder.shared.currentLabel: String`.
-  - Manual mode: updated by global/local keyboard monitors (`0`–`8`) in [`KeyboardMonitors.swift`](file:///Users/thundercock2/Documents/Github/Project-G1/GestureFlowApp/Sources/GestureFlow/App/KeyboardMonitors.swift).
-  - Automated mode: voice/UI schedule driver in [`GuidedSession.swift:45-127`](file:///Users/thundercock2/Documents/Github/Project-G1/GestureFlowApp/Sources/GestureFlow/Tracking/GuidedSession.swift#L45-L127) locks manual keys and cycles through idle blocks and balanced gesture repetitions with transition cushions (`"ignore"`).
-- **Replay Compatibility** ([`ReplayRunner.swift:130-220`](file:///Users/thundercock2/Documents/Github/Project-G1/GestureFlowApp/Sources/GestureFlow/Tracking/ReplayRunner.swift#L130-L220)):
+  - Manual mode: updated by global/local keyboard monitors (`0`–`8`) in [`KeyboardMonitors.swift`](../../GestureFlowApp/Sources/GestureFlow/App/KeyboardMonitors.swift).
+  - Automated mode: voice/UI schedule driver in [`GuidedSession.swift:45-127`](../../GestureFlowApp/Sources/GestureFlow/Tracking/GuidedSession.swift#L45-L127) locks manual keys and cycles through idle blocks and balanced gesture repetitions with transition cushions (`"ignore"`).
+- **Replay Compatibility** ([`ReplayRunner.swift:130-220`](../../GestureFlowApp/Sources/GestureFlow/Tracking/ReplayRunner.swift#L130-L220)):
   - Reads line-by-line using `JSONDecoder().decode(HandFrameRecord.self, from: data)`.
   - All extended properties in `HandFrameRecord` must be optional (`decodeIfPresent`) to guarantee zero regression on historical recordings.
 
@@ -63,7 +63,7 @@
 
 ## 3. Concurrency & Thread-Safety Audit
 
-Inspecting [`DatasetRecorder.swift:280-358`](file:///Users/thundercock2/Documents/Github/Project-G1/GestureFlowApp/Sources/GestureFlow/Tracking/DatasetRecorder.swift#L280-L358) and [`docs/gesture/THREADING.md`](file:///Users/thundercock2/Documents/Github/Project-G1/docs/gesture/THREADING.md):
+Inspecting [`DatasetRecorder.swift:280-358`](../../GestureFlowApp/Sources/GestureFlow/Tracking/DatasetRecorder.swift#L280-L358) and [`docs/gesture/THREADING.md`](THREADING.md):
 
 1. **Cross-Queue Mutable State**:
    - `isRecording`, `fileHandle`, and `currentLabel` are written on Main / WindowServer threads (`startRecording`, `setGroundTruthLabel`, `setLabelFromKey`), but read on `com.gestureflow.camera` (`recordFrame`) without lock protection.
@@ -83,7 +83,7 @@ Inspecting [`DatasetRecorder.swift:280-358`](file:///Users/thundercock2/Document
 
 ## 4. Implementation Specification: `DesktopContextProvider`
 
-A standalone, non-blocking module [`DesktopContextProvider.swift`](file:///Users/thundercock2/Documents/Github/Project-G1/GestureFlowApp/Sources/GestureFlow/Tracking/DesktopContextProvider.swift):
+A standalone, non-blocking module [`DesktopContextProvider.swift`](../../GestureFlowApp/Sources/GestureFlow/Tracking/DesktopContextProvider.swift):
 
 ### Fields to Collect:
 | Field | Type | Acquisition Method | Availability Fallback |

@@ -2,7 +2,8 @@ import Foundation
 import CoreGraphics
 
 // MARK: - Intentionality Gating Verification Harness
-func runGateVerification() {
+/// Returns true when every gate behaves as intended. Never sends real system actions.
+func runGateVerification() -> Bool {
     print("=================================================================")
     print("   GESTUREFLOW INTENTIONALITY GATING + TELEMETRY TEST HARNESS    ")
     print("=================================================================")
@@ -13,7 +14,7 @@ func runGateVerification() {
 
     print("Telemetry log path: \(logFile.path)\n")
 
-    let engine = GestureEngine()
+    let engine = GestureEngine(actionSink: RecordingActionSink())
 
     // Typical desktop camera face observation: 0.28w x 0.38h at 0.56m depth
     let faceBBox = CGRect(x: 0.36, y: 0.18, width: 0.28, height: 0.38)
@@ -228,4 +229,7 @@ func runGateVerification() {
     print(String(format: "%-19@ | %8d | %9d | %10d | %@", "Scratch chin (armed)", 10, chinAfterTrigger, chinAfterSuppressed, chinAfterTrigger == 0 ? "YES" : "NO"))
     print(String(format: "%-19@ | %8d | %9d | %10d | %@", "Pinch-drag (arm)", 10, pinchAfterTrigger, pinchAfterSuppressed, pinchAfterSuppressed == 0 ? "YES" : "NO"))
     print("=================================================================")
+
+    return scratchAfterTrigger == 0 && cheekAfterTrigger == 0
+        && chinAfterTrigger == 0 && pinchAfterSuppressed == 0
 }

@@ -10,6 +10,7 @@ build:
 	@mkdir -p $(APP_BUNDLE)/Contents/MacOS
 	@mkdir -p $(APP_BUNDLE)/Contents/Resources
 	@cp .build/arm64-apple-macosx/release/$(APP_NAME) $(APP_BUNDLE)/Contents/MacOS/$(APP_NAME)
+	@cp Resources/*.mlmodel $(APP_BUNDLE)/Contents/Resources/
 	@cp Info.plist $(APP_BUNDLE)/Contents/Info.plist
 	@codesign --force --deep --sign "GestureFlow Developer" --identifier com.user.GestureFlow $(APP_BUNDLE) 2>/dev/null || codesign --force --deep --sign - --identifier com.user.GestureFlow $(APP_BUNDLE)
 	@echo "✓ $(APP_BUNDLE) built and signed"

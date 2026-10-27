@@ -32,3 +32,27 @@ This document records architectural, mathematical, and pipeline divergences disc
   - `tools/export_features.py` was extended with `--use-swift-pipeline` (and `--swift-binary`), allowing multi-session dataset feature exports to automatically delegate extraction to the Swift binary.
   - Automated unit test `test_export_features_with_swift_pipeline` added to `tools/test_export_features.py`.
   - Offline model training data now identically matches online inference feature distributions with zero domain shift before promotion to live gating.
+
+---
+
+## Finding F2: Vertical Direction Reversed in Swipe and Scroll
+
+- **Date**: 2026-12-02
+- **Status**: **RESOLVED (simulation only; not checked with a live camera)**
+- **Cause**: `HandTracker` stores `y = 1 - visionY`, so y grows downward. `GestureEngine` and `ScrollEngine` treated `dy > 0` as a physical upward motion. Fixtures were generated to match the code, so the goldens locked the mistake in.
+- **Fix**: upward is `dy < 0` in both engines. The four vertical fixtures and goldens were regenerated; all other goldens are byte-identical. Guarded by `GestureSafetyTests`.
+- **Effect on old data**: `swipe_up`/`swipe_down` and `scroll_up`/`scroll_down` labels in `firedAction` from builds before this date are swapped.
+
+## Finding F3: Head Scratch Triggered Space Switches
+
+- **Date**: 2026-12-02
+- **Status**: **RESOLVED (simulation only)**
+- **Cause**: commits `e2b0633` and `352b0be` shrank the face box and dropped the depth gate, leaving the top of the head unguarded. `--test-gates` reported it but always exited 0.
+- **Fix**: the face box now extends 25% of its height above the detected face. A deliberate open palm there still works. `--test-gates` returns 1 on failure and runs in CI.
+
+## Finding F4: Learned Click Prediction Active by Launch Folder
+
+- **Date**: 2026-12-02
+- **Status**: **RESOLVED**
+- **Cause**: models were found through paths relative to the working directory, and `make build` did not package them. When found, the synthetic-only intent model changed live clicks.
+- **Fix**: `CursorEngine.useLearnedPreClick` defaults to `false`; `make build` packages the models.

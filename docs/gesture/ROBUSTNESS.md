@@ -8,7 +8,7 @@ For each condition `<cond_id>` in the table below:
 
 ```bash
 # 1. Record a 7-minute voice-guided session under the specified physical condition
-cd /Users/thundercock2/Documents/Github/Project-G1/GestureFlowApp
+cd ./GestureFlowApp
 .build/arm64-apple-macosx/debug/GestureFlow --guided --record ~/Library/Application\ Support/GestureFlow/recordings/robustness_<cond_id>.jsonl
 
 # 2. Replay deterministically through the engine (optional if evaluating raw recording directly, required after tuning changes)
@@ -17,7 +17,7 @@ cd /Users/thundercock2/Documents/Github/Project-G1/GestureFlowApp
   --out /tmp/replay_<cond_id>.jsonl
 
 # 3. Evaluate event-level recall, direction confusion, false triggers/min, and frame-to-action latency (p50/p95)
-cd /Users/thundercock2/Documents/Github/Project-G1
+cd .
 python3 tools/eval_gestures.py \
   --data ~/Library/Application\ Support/GestureFlow/recordings/robustness_<cond_id>.jsonl \
   --replayed /tmp/replay_<cond_id>.jsonl

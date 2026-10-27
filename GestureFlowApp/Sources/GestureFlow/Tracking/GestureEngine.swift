@@ -100,8 +100,9 @@ final class GestureEngine {
         if let faceBox = landmarks.faceBBox {
             let expMinX = faceBox.minX - faceBox.width * 0.10
             let expWidth = faceBox.width * 1.20
-            let expMinY = faceBox.minY - faceBox.height * 0.05
-            let expHeight = faceBox.height * 1.15
+            // Vision's face box stops near the hairline, so extend it to cover the top of the head.
+            let expMinY = faceBox.minY - faceBox.height * 0.25
+            let expHeight = faceBox.height * 1.35
             let expandedFaceBBox = CGRect(x: expMinX, y: expMinY, width: expWidth, height: expHeight)
 
             let contactPoints = [
@@ -369,7 +370,8 @@ final class GestureEngine {
             let hasVerticalDisplacement = absDy >= tune.swipeMinDisplacement
             if hasVerticalDisplacement && hasVerticalSpeed && isVerticalDominant {
                 arbiter.claim(intent: .swipe)
-                if dy > 0 {
+                // y grows downward, so a hand moving physically up has dy < 0.
+                if dy < 0 {
                     actionSink.triggerMissionControl()
                     actionSink.playFeedback(named: "Glass")
                     actionSink.playHaptic()
@@ -384,7 +386,7 @@ final class GestureEngine {
                 swipeCooldownUntil = nowTimestamp + tune.swipeCooldownSeconds
                 swipeHistory.removeAll(keepingCapacity: true)
                 lastRejectReason = nil
-                let swipeAction = dy > 0 ? "swipe_up" : "swipe_down"
+                let swipeAction = dy < 0 ? "swipe_up" : "swipe_down"
                 arbiter.commitAction(gesture: .swipe, action: swipeAction, cooldown: tune.swipeCooldownSeconds, now: nowTimestamp)
                 return true
             }

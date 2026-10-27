@@ -1,7 +1,7 @@
 # GestureFlow Master Execution Plan (for an autonomous executor model)
 
 > **Người đọc**: file này viết bằng tiếng Anh để model thực thi (Gemini) làm theo chính xác. Bạn (user) chỉ cần đọc mục 0 và mục 14.
-> **Repo**: `/Users/thundercock2/Documents/Github/Project-G1` · **Branch làm việc**: `revision/gestures` · **App**: `GestureFlowApp/` (SwiftPM, macOS 14+, executable target `GestureFlow`).
+> **Repo**: `.` · **Branch làm việc**: `revision/gestures` · **App**: `GestureFlowApp/` (SwiftPM, macOS 14+, executable target `GestureFlow`).
 
 ---
 
@@ -443,10 +443,10 @@ Commit: `docs: README, changelog, privacy statement`.
 
 ```bash
 # Build (BypassSandbox:true)
-cd /Users/thundercock2/Documents/Github/Project-G1/GestureFlowApp && swift build
+cd ./GestureFlowApp && swift build
 
 # Scorer tests
-cd /Users/thundercock2/Documents/Github/Project-G1 && python3 -m unittest tools/test_eval_gestures.py -v
+cd . && python3 -m unittest tools/test_eval_gestures.py -v
 
 # Stage + commit (BypassSandbox:true)
 git add GestureFlowApp/Sources tools docs && git commit -m "<message>"

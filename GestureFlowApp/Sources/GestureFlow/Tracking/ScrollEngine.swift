@@ -299,7 +299,7 @@ final class ScrollEngine {
                     if absDy >= 0.026 && abs(velY) >= tune.scrollFlickMinVelocity && absDy >= (1.15 * absDx) {
                         arbiter.claim(intent: .airScroll)
                         isTrackingStroke = true
-                        strokeDirection = dy > 0 ? .up : .down
+                        strokeDirection = dy < 0 ? .up : .down  // y grows downward
                         strokeStartPoint = oldSample.point
                         strokeStartTime = oldSample.timestamp
                         strokePeakVelocity = velY
@@ -318,7 +318,7 @@ final class ScrollEngine {
             let strokeDt = currentSample.timestamp - strokeStartTime
             let totalDy = currentSample.point.y - strokeStartPoint.y
             let totalDx = currentSample.point.x - strokeStartPoint.x
-            let isSameDirection = (dir == .up && instVelocityY > 0) || (dir == .down && instVelocityY < 0)
+            let isSameDirection = (dir == .up && instVelocityY < 0) || (dir == .down && instVelocityY > 0)
 
             // Update peak velocity if still accelerating in stroke direction
             if isSameDirection && abs(instVelocityY) > abs(strokePeakVelocity) {
@@ -331,7 +331,7 @@ final class ScrollEngine {
             // 2. Velocity reversed direction (hand reached stroke crest/apex and recoiled), OR
             // 3. Traveled far enough with high velocity (> 0.048 travel and dt > 0.05)
             let isDecelerating = abs(instVelocityY) < (abs(strokePeakVelocity) * 0.50)
-            let isReversed = (dir == .up && instVelocityY < -0.10) || (dir == .down && instVelocityY > 0.10)
+            let isReversed = (dir == .up && instVelocityY > 0.10) || (dir == .down && instVelocityY < -0.10)
             let isLongStroke = abs(totalDy) >= 0.048 && strokeDt >= 0.050
 
             if isDecelerating || isReversed || isLongStroke || strokeDt > 0.20 {
@@ -360,9 +360,9 @@ final class ScrollEngine {
 
         // DIRECTION MAPPING:
         // On Smartphone / Trackpad Natural Scrolling:
-        // - Flick UP (hand moves upwards, dy > 0): Moves viewport DOWN (reading downward).
+        // - Flick UP (hand moves upwards, dy < 0): Moves viewport DOWN (reading downward).
         //   In macOS CGEvent, negative wheel1 delta scrolls down.
-        // - Flick DOWN (hand moves downwards, dy < 0): Moves viewport UP (reading upward).
+        // - Flick DOWN (hand moves downwards, dy > 0): Moves viewport UP (reading upward).
         //   In macOS CGEvent, positive wheel1 delta scrolls up.
         var targetVelocityY = (direction == .up ? -1.0 : 1.0) * impulseMagnitude
 

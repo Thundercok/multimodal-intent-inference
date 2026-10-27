@@ -27,8 +27,7 @@ if let replayIdx = CommandLine.arguments.firstIndex(of: "--replay"), replayIdx +
 }
 
 if CommandLine.arguments.contains("--test-gates") {
-    runGateVerification()
-    exit(0)
+    exit(runGateVerification() ? 0 : 1)
 }
 
 if let calIdx = CommandLine.arguments.firstIndex(of: "--calibrate-replay"), calIdx + 1 < CommandLine.arguments.count {

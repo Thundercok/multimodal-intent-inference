@@ -1,6 +1,6 @@
 # Synthetic perturbation of synthetic fixtures. Code-path robustness only. Not recognition accuracy on real hands.
 
-- **Git SHA**: `d30aa4fe61ee11d9cfca6ce10b458fd6099d83cb`
+- **Git SHA**: `c1ee810` plus the 2026-12-02 closing fixes
 - **Command**: `python3 tools/robustness_synthetic.py`
 - **Evaluation Scope**: Headless pipeline verification with injected coordinate noise, frame drop, downsampling, and spatial mirroring.
 
@@ -41,15 +41,15 @@
 | `synthetic_swipe_up.jsonl` | drop(p=0.10) | 10 | 10/10 | 100.0% | 0 |
 | `synthetic_swipe_down.jsonl` | drop(p=0.10) | 10 | 10/10 | 100.0% | 0 |
 | `synthetic_pinch.jsonl` | drop(p=0.10) | 10 | 10/10 | 100.0% | 0 |
-| `synthetic_scroll_down.jsonl` | drop(p=0.10) | 10 | 9/10 | 90.0% | 1 |
-| `synthetic_scroll_up.jsonl` | drop(p=0.10) | 10 | 10/10 | 100.0% | 0 |
+| `synthetic_scroll_down.jsonl` | drop(p=0.10) | 10 | 10/10 | 100.0% | 0 |
+| `synthetic_scroll_up.jsonl` | drop(p=0.10) | 10 | 9/10 | 90.0% | 1 |
 | `synthetic_swipe_left.jsonl` | drop(p=0.25) | 10 | 10/10 | 100.0% | 0 |
 | `synthetic_swipe_right.jsonl` | drop(p=0.25) | 10 | 10/10 | 100.0% | 0 |
 | `synthetic_swipe_up.jsonl` | drop(p=0.25) | 10 | 10/10 | 100.0% | 0 |
 | `synthetic_swipe_down.jsonl` | drop(p=0.25) | 10 | 10/10 | 100.0% | 0 |
 | `synthetic_pinch.jsonl` | drop(p=0.25) | 10 | 9/10 | 90.0% | 0 |
-| `synthetic_scroll_down.jsonl` | drop(p=0.25) | 10 | 7/10 | 70.0% | 1 |
-| `synthetic_scroll_up.jsonl` | drop(p=0.25) | 10 | 10/10 | 100.0% | 0 |
+| `synthetic_scroll_down.jsonl` | drop(p=0.25) | 10 | 10/10 | 100.0% | 0 |
+| `synthetic_scroll_up.jsonl` | drop(p=0.25) | 10 | 7/10 | 70.0% | 1 |
 | `synthetic_swipe_left.jsonl` | downsample(2x / 30fps) | 10 | 10/10 | 100.0% | 0 |
 | `synthetic_swipe_right.jsonl` | downsample(2x / 30fps) | 10 | 10/10 | 100.0% | 0 |
 | `synthetic_swipe_up.jsonl` | downsample(2x / 30fps) | 10 | 10/10 | 100.0% | 0 |

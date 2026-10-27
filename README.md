@@ -27,6 +27,8 @@
 
 ---
 
+> **Status: finished, no longer actively developed (December 2026).** The app and tools work and are tested in simulation. Accuracy with real people was never measured. See [HANDOFF.md](HANDOFF.md).
+
 ## 1. Overview
 
 This repository explores **multimodal intent inference for hands-free desktop interaction**. Its main runnable application is **GestureFlow**, a native macOS controller that turns camera-observed hand movements into system actions.
@@ -50,6 +52,7 @@ The native Swift application includes:
   - **Air Scroll:** two-finger flicks with momentum and an immediate brake gesture.
   - **Mac Navigation:** horizontal and vertical swipes for Desktop Spaces, Mission Control, and Show Desktop.
   - **Spatial Zoom:** two-hand pinch-and-spread magnification.
+  - **Air Cursor:** hand-driven pointer with pinch to click.
   - **Spatial App Switcher:** open-palm arming followed by pinch-and-scrub selection.
 - **Intent arbitration:** a shared arbiter, cooldowns, and explicit action commitment to prevent cross-gesture conflicts.
 - **Experimental desktop-context fusion:** a separate module can apply active-app and accessibility-role priors to temporal intent predictions. It is disabled by default in `CursorEngine`; tests exercise its behavior during text entry and over scrollable UI. When context is unavailable, it uses neutral priors rather than inventing context.
@@ -105,7 +108,7 @@ multimodal-intent-inference/
 ├── Assets/                  # Unity project assets
 ├── Packages/                # Unity package manifest
 ├── ProjectSettings/         # Unity project settings
-├── HANDOFF.md               # Repository handoff pointer
+├── HANDOFF.md               # Final project status
 └── RESEARCH_ROADMAP.md      # Longer-term research directions
 ```
 
@@ -157,7 +160,7 @@ From the repository root:
 python3 -m unittest discover -s tools -p "test_*.py" -v
 ```
 
-The GitHub Actions workflow builds and tests the Swift package on macOS 14 and runs the Python unit tests on pushes and pull requests to `main`.
+The GitHub Actions workflow builds and tests the Swift package on macOS 15, runs the intentionality gate suite (`--test-gates`), and runs the Python unit tests on pushes and pull requests to `main`.
 
 ## 6. Evaluation and Research Status
 
@@ -174,9 +177,9 @@ A replay throughput measurement is documented in [PERFORMANCE.md](docs/gesture/P
 
 ### Learned-model promotion is deliberately gated
 
-The optional posture classifier is evaluated in shadow mode and is not enabled to control live gestures by default. The current [model card](docs/gesture/MODEL_CARD.md) marks real-recording validation as **blocked pending user sessions**. It requires held-out real recordings and comparison against the heuristic baseline before learned predictions can drive live actuation.
+The optional posture classifier is evaluated in shadow mode and is not enabled to control live gestures by default. Validation on real recordings was **never done** (see the [model card](docs/gesture/MODEL_CARD.md)); the bundled models were trained on synthetic data only. It requires held-out real recordings and comparison against the heuristic baseline before learned predictions can drive live actuation.
 
-The temporal intent classifier also falls back when a compatible Core ML model is unavailable; context fusion is an opt-in path rather than the default cursor configuration. The research roadmap describes future directions; proposed GNN/sequence-model and reinforcement-learning components are not claims about the current default runtime.
+The temporal intent classifier also falls back when a compatible Core ML model is unavailable; its click prediction, the RL friction policy and context fusion are all off by default in `CursorEngine`. The research roadmap describes future directions; proposed GNN/sequence-model and reinforcement-learning components are not claims about the current default runtime.
 
 No end-to-end real-user accuracy figure is claimed here. See [Findings](docs/gesture/FINDINGS.md), [Robustness Notes](docs/gesture/ROBUSTNESS.md), and the [Research Roadmap](RESEARCH_ROADMAP.md) for scope, evidence, and open work.
 

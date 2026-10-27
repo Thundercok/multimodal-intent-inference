@@ -32,6 +32,11 @@ jobs:
           cd GestureFlowApp
           swift test
 
+      - name: Intentionality Gate Suite
+        run: |
+          cd GestureFlowApp
+          .build/debug/GestureFlow --test-gates
+
       - name: Python Unit Tests
         run: |
           python3 -m unittest discover -s tools -p "test_*.py" -v

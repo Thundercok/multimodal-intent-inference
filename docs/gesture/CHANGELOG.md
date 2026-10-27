@@ -54,7 +54,4 @@ This section records the complete hands-free master plan executed directly on `m
 | **WP38 — Causal Temporal Intent Sequence Model for Anticipatory Pre-Click Locking** | DONE | `136973a` | Implemented $K=10$ sliding window causal temporal sequence model (`IntentClassifier.swift`), synthetic sequence generation, CoreML MLP export (95% F1), and anticipatory pre-click locking in `CursorEngine.swift` (48/48 Swift tests, 49/49 Python tests passing). |
 | **WP39 — PPO RL Dynamic Friction & Magnetic Snapping Policy** | DONE | `8b7dfb9` | Implemented pure-NumPy PPO trainer (`tools/train_rl_friction.py`), CoreML policy `DynamicFrictionPolicy.mlmodel` / `.swift`, `MagneticSnappingEngine` gain override + `CursorEngine` opt-in hook, and cluttered Fitts' Law evaluation (`bench_fitts.py`): 100.0% accuracy, 5.91 bits/s, -5.0% jerk, 0.00 px deflection (53 Swift, 53 Python tests passing). |
 | **WP40 — Lightweight Context-Conditioned Multimodal Intent Fusion** | DONE | `23ffeb4` | Implemented zero-overhead $O(1)$ Bayesian context fusion (`ContextIntentFusion.swift`) + opt-in `CursorEngine` hook + Python harness (`eval_context_fusion.py`): typing misfires **100.0% $\to$ 0.0%**, browser scroll disambiguation **48.3% $\to$ 81.0%**, 100.0% deliberate click recall preserved (58/58 Swift tests passing, goldens identical). |
-
-
-
-
+| **WP41 — Closing Fixes** | DONE | *(2026-12-02)* | Fixed reversed vertical directions (F2), head-scratch misfire (F3) and folder-dependent click prediction (F4); packaged models in `make build`; gate suite runs in CI. Project closed, real-user validation not done. |

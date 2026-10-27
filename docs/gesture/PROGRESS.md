@@ -446,7 +446,7 @@
 
 ## 2026-10-19: Finding F1 Resolution — Filtered Feature Extraction for Posture Model
 - Status: DONE
-- Commits: pending
+- Commits: not recorded
 - What changed:
   - Addressed Finding F1 (domain shift between raw coordinates in `tools/export_features.py` and filtered coordinates in Swift runtime `KinematicHandLimiter` + `OneEuroFilter`).
   - Added `--use-swift-pipeline` and `--swift-binary` CLI options to `tools/export_features.py`, with automatic discovery of compiled `GestureFlow` binary via `find_swift_binary()`.

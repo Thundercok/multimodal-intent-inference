@@ -369,7 +369,7 @@ def generate_swipe_right_fixture(out_path):
             f.write(json.dumps(r) + "\n")
     print(f"Generated {len(records)} frames to {out_path}")
 
-def generate_swipe_up_fixture(out_path):
+def generate_swipe_down_fixture(out_path):
     records = []
     t = 1.0
     dt = 0.016
@@ -381,7 +381,7 @@ def generate_swipe_up_fixture(out_path):
         rec = {
             "timestamp": round(t, 4),
             "frameIndex": frame_idx,
-            "groundTruth": "swipe_up",
+            "groundTruth": "swipe_down",
             "predictedIntent": "idle",
             "firedIntent": "",
             "firedAction": "",
@@ -399,14 +399,14 @@ def generate_swipe_up_fixture(out_path):
         t += dt
         frame_idx += 1
 
-    # Phase 2: 6 frames moving rapidly vertically (cy from 0.40 to 0.65 -> dy > 0 -> swipe_up)
+    # Phase 2: 6 frames moving rapidly vertically (cy from 0.40 to 0.65 -> dy > 0 -> swipe_down)
     ys = [0.40, 0.45, 0.50, 0.55, 0.60, 0.65]
     for y in ys:
         pts = make_open_palm_landmarks(0.50, y)
         rec = {
             "timestamp": round(t, 4),
             "frameIndex": frame_idx,
-            "groundTruth": "swipe_up",
+            "groundTruth": "swipe_down",
             "predictedIntent": "swipe",
             "firedIntent": "",
             "firedAction": "",
@@ -453,7 +453,7 @@ def generate_swipe_up_fixture(out_path):
             f.write(json.dumps(r) + "\n")
     print(f"Generated {len(records)} frames to {out_path}")
 
-def generate_swipe_down_fixture(out_path):
+def generate_swipe_up_fixture(out_path):
     records = []
     t = 1.0
     dt = 0.016
@@ -465,7 +465,7 @@ def generate_swipe_down_fixture(out_path):
         rec = {
             "timestamp": round(t, 4),
             "frameIndex": frame_idx,
-            "groundTruth": "swipe_down",
+            "groundTruth": "swipe_up",
             "predictedIntent": "idle",
             "firedIntent": "",
             "firedAction": "",
@@ -483,14 +483,14 @@ def generate_swipe_down_fixture(out_path):
         t += dt
         frame_idx += 1
 
-    # Phase 2: 6 frames moving rapidly vertically (cy from 0.65 to 0.40 -> dy < 0 -> swipe_down)
+    # Phase 2: 6 frames moving rapidly vertically (cy from 0.65 to 0.40 -> dy < 0 -> swipe_up)
     ys = [0.65, 0.60, 0.55, 0.50, 0.45, 0.40]
     for y in ys:
         pts = make_open_palm_landmarks(0.50, y)
         rec = {
             "timestamp": round(t, 4),
             "frameIndex": frame_idx,
-            "groundTruth": "swipe_down",
+            "groundTruth": "swipe_up",
             "predictedIntent": "swipe",
             "firedIntent": "",
             "firedAction": "",
@@ -1025,7 +1025,7 @@ def generate_face_proximity_fixture(out_path):
             f.write(json.dumps(r) + "\n")
     print(f"Generated {len(records)} frames to {out_path}")
 
-def generate_scroll_down_fixture(out_path):
+def generate_scroll_up_fixture(out_path):
     records = []
     t = 1.0
     dt = 0.016
@@ -1037,7 +1037,7 @@ def generate_scroll_down_fixture(out_path):
         records.append({
             "timestamp": round(t, 4),
             "frameIndex": frame_idx,
-            "groundTruth": "scroll_down",
+            "groundTruth": "scroll_up",
             "predictedIntent": "idle",
             "firedIntent": "",
             "firedAction": "",
@@ -1054,14 +1054,14 @@ def generate_scroll_down_fixture(out_path):
         t += dt
         frame_idx += 1
 
-    # Phase 2: two fingers flick downwards in camera: cy from 0.40 to 0.62 (dy > 0 -> strokeDirection = .up -> scroll_down)
+    # Phase 2: two fingers flick downwards in camera: cy from 0.40 to 0.62 (dy > 0 -> strokeDirection = .down -> scroll_up)
     ys = [0.40, 0.45, 0.52, 0.60, 0.62, 0.62]
     for y in ys:
         pts = make_two_finger_landmarks(0.50, y)
         records.append({
             "timestamp": round(t, 4),
             "frameIndex": frame_idx,
-            "groundTruth": "scroll_down",
+            "groundTruth": "scroll_up",
             "predictedIntent": "scroll",
             "firedIntent": "",
             "firedAction": "",
@@ -1106,7 +1106,7 @@ def generate_scroll_down_fixture(out_path):
             f.write(json.dumps(r) + "\n")
     print(f"Generated {len(records)} frames to {out_path}")
 
-def generate_scroll_up_fixture(out_path):
+def generate_scroll_down_fixture(out_path):
     records = []
     t = 1.0
     dt = 0.016
@@ -1118,7 +1118,7 @@ def generate_scroll_up_fixture(out_path):
         records.append({
             "timestamp": round(t, 4),
             "frameIndex": frame_idx,
-            "groundTruth": "scroll_up",
+            "groundTruth": "scroll_down",
             "predictedIntent": "idle",
             "firedIntent": "",
             "firedAction": "",
@@ -1135,14 +1135,14 @@ def generate_scroll_up_fixture(out_path):
         t += dt
         frame_idx += 1
 
-    # Phase 2: two fingers flick upwards in camera: cy from 0.62 to 0.40 (dy < 0 -> strokeDirection = .down -> scroll_up)
+    # Phase 2: two fingers flick upwards in camera: cy from 0.62 to 0.40 (dy < 0 -> strokeDirection = .up -> scroll_down)
     ys = [0.62, 0.57, 0.50, 0.42, 0.40, 0.40]
     for y in ys:
         pts = make_two_finger_landmarks(0.50, y)
         records.append({
             "timestamp": round(t, 4),
             "frameIndex": frame_idx,
-            "groundTruth": "scroll_up",
+            "groundTruth": "scroll_down",
             "predictedIntent": "scroll",
             "firedIntent": "",
             "firedAction": "",
