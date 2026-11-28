@@ -14,6 +14,19 @@
 
 ---
 
+## Contents
+
+- [Overview](#1-overview)
+- [Current Application Capabilities](#2-current-application-capabilities)
+- [System Architecture](#3-system-architecture)
+- [Repository Layout](#4-repository-layout)
+- [Build, Test and Run](#5-build-test-and-run)
+- [Evaluation and Research Status](#6-evaluation-and-research-status)
+- [Privacy and Local Data](#7-privacy-and-local-data)
+- [Further Documentation](#8-further-documentation)
+
+---
+
 ## 1. Overview
 
 This repository explores **multimodal intent inference for hands-free desktop interaction**. Its main runnable application is **GestureFlow**, a native macOS controller that turns camera-observed hand movements into system actions.
